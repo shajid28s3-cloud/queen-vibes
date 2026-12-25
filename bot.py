@@ -5,7 +5,12 @@ from telegram.ext import Application, CommandHandler, ContextTypes
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 WEBAPP_URL = "https://shajid28s3-cloud.github.io/queen-vibes/"
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def channel_id(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    chat_id = update.effective_chat.id
+    await context.bot.send_message(
+        chat_id=chat_id,
+        text=f"Queen Vibes Channel ID: {chat_id}"
+    )
     keyboard = [
         [InlineKeyboardButton(
             "👑 Open Queen Vibes",

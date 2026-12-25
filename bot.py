@@ -28,7 +28,7 @@ async def channel_id(update: Update, context: ContextTypes.DEFAULT_TYPE):
 def main():
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
-
+app.add_handler(CommandHandler("channelid", channel_id))
     port = int(os.environ.get("PORT", "10000"))
     render_url = os.environ["RENDER_EXTERNAL_URL"]
 
